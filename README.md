@@ -8,6 +8,16 @@ Based in New York. Open to remote engineering roles and contract work across the
 
 [View my portfolio](https://www.3anglecorp.com/work) · [Contact me](https://www.3anglecorp.com/contact)
 
+## Engineering samples
+
+| Project | Stack | What to look for |
+| --- | --- | --- |
+| [Order routing](https://github.com/RSKA2308/RSKA2308/tree/main/order-routing) | ColdFusion / CFML, Lucee | Combine duplicate lines, account for reserved stock and select one warehouse for the whole order. |
+| [Search evaluation](https://github.com/RSKA2308/RSKA2308/tree/main/retrieval-eval) | Python, RAG evaluation | Compare recall, ranking and false matches as a support assistant’s retrieval threshold changes. |
+| [Payment event ledger](https://github.com/RSKA2308/RSKA2308/tree/main/event-ledger) | TypeScript, JavaScript, SQLite | Handle duplicate events and out-of-order refunds with atomic transactions and SQL views. |
+
+Each project uses fictional data and includes runnable checks. [View the automated runs](https://github.com/RSKA2308/RSKA2308/actions/workflows/samples.yml).
+
 ## Featured project · Storefront Preflight
 
 [Explore the code](https://github.com/RSKA2308/RSKA2308/tree/main/storefront-preflight) · [Download the offline demo](https://github.com/RSKA2308/RSKA2308/raw/refs/heads/main/storefront-preflight/demo.html) · [Read the tests](https://github.com/RSKA2308/RSKA2308/tree/main/storefront-preflight/tests)
