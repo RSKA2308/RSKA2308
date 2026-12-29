@@ -10,12 +10,6 @@ Based in New York. Open to remote engineering roles and contract work across the
 
 ## Engineering samples
 
-**[Source languages by code size](https://github.com/RSKA2308/RSKA2308/actions/runs/52437627056)**
-
-| [JavaScript](https://github.com/RSKA2308/RSKA2308/blob/main/storefront-preflight/src/audit.mjs) | [HTML](https://github.com/RSKA2308/RSKA2308/blob/main/storefront-preflight/src/interface.html) | [Python](https://github.com/RSKA2308/RSKA2308/blob/main/retrieval-eval/evaluate.py) | [ColdFusion](https://github.com/RSKA2308/RSKA2308/blob/main/order-routing/index.cfm) | [TypeScript](https://github.com/RSKA2308/RSKA2308/blob/main/event-ledger/ledger.ts) | [SQL](https://github.com/RSKA2308/RSKA2308/blob/main/event-ledger/schema.sql) |
-| --- | --- | --- | --- | --- | --- |
-| 51.33% | 19.59% | 18.33% | 5.58% | 3.51% | 1.65% |
-
 | Project | Stack | What to look for |
 | --- | --- | --- |
 | [Order routing](https://github.com/RSKA2308/RSKA2308/tree/main/order-routing) | ColdFusion / CFML, Lucee | Combine duplicate lines, account for reserved stock and select one warehouse for the whole order. |
