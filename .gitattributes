@@ -1,0 +1,8 @@
+# The offline demo bundles the HTML template and JavaScript source.
+storefront-preflight/demo.html linguist-generated=true
+
+# Count the original application and test files in repository statistics.
+*.mjs linguist-language=JavaScript linguist-detectable=true
+*.js linguist-detectable=true
+*.py linguist-detectable=true
+storefront-preflight/src/interface.html linguist-detectable=true
