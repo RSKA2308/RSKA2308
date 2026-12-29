@@ -41,6 +41,6 @@ jobs:
       - name: Report source languages with GitHub Linguist
         shell: bash
         run: |
-          docker run --rm --network none -v "$PWD:/repo:ro" -w /repo ghcr.io/github-linguist/linguist:latest github-linguist --breakdown | tee /tmp/languages.txt
+          docker run --rm --user "$(id -u):$(id -g)" --network none -v "$PWD:/repo:ro" -w /repo ghcr.io/github-linguist/linguist@sha256:0cf12f43244b755c3c6cf19ee41db47afe2417649a7e92b4bfe5025e6fe7cd24 github-linguist --breakdown | tee /tmp/languages.txt
           echo '### Source languages by byte count' >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/    /' /tmp/languages.txt >> "$GITHUB_STEP_SUMMARY"
