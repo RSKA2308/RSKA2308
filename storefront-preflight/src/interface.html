@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Storefront Preflight · Ryan Balchand</title>
+  <style>
+    :root {
+      --ink: #162e3a;
+      --muted: #516775;
+      --line: #d6dfdf;
+      --teal: #006754;
+      --red: #a63722;
+      --gold: #865000;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f5f7f6;
+      color: var(--ink);
+      font:
+        15px/1.55 system-ui,
+        sans-serif;
+    }
+    main,
+    nav {
+      width: min(1160px, 92%);
+      margin: auto;
+    }
+    header {
+      background: #102c3b;
+      color: white;
+    }
+    nav,
+    .row,
+    .bar,
+    .tools,
+    .actions,
+    .ident {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    nav,
+    .row,
+    .bar {
+      justify-content: space-between;
+    }
+    nav {
+      height: 66px;
+    }
+    nav strong {
+      letter-spacing: -0.4px;
+      font-size: 18px;
+    }
+    nav span {
+      color: #bdd3d6;
+      font-size: 14px;
+    }
+    mark {
+      color: #87ecce;
+      background: none;
+    }
+    svg {
+      display: block;
+    }
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 42px);
+      letter-spacing: -1.7px;
+      line-height: 1.17;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.6px;
+    }
+    h3 {
+      font-size: 26px;
+      letter-spacing: -0.9px;
+      line-height: 1.2;
+      margin: 10px 0;
+    }
+    .hero {
+      margin: 32px 0 22px;
+      flex-wrap: wrap;
+    }
+    .hero p,
+    aside > p,
+    footer,
+    small {
+      color: var(--muted);
+    }
+    .hero p {
+      margin-top: 8px;
+    }
+    button {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      background: white;
+      border: 1px solid #becdcc;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #eef6f4;
+    }
+    button:focus-visible {
+      outline: 3px solid #11779f;
+      outline-offset: -3px;
+    }
+    button.primary {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: white;
+    }
+    button.primary:hover {
+      background: #004e42;
+    }
+    .tools,
+    .actions {
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 0 0 21px;
+    }
+    .stat,
+    .pane,
+    aside {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 13px;
+      box-shadow: 0 2px 3px #102c3b05;
+      min-width: 0;
+    }
+    .stat {
+      text-align: left;
+      padding: 13px 20px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 15px;
+    }
+    .stat b {
+      font-size: 29px;
+      letter-spacing: -0.8px;
+      color: var(--ink);
+    }
+    .stat[aria-pressed='true'] {
+      background: #e2f3ed;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 1px var(--teal);
+      color: var(--teal);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 9px;
+      display: inline-block;
+      background: currentColor;
+    }
+    .dot.block {
+      color: #cf5338;
+    }
+    .dot.review {
+      color: #c58822;
+    }
+    .dot.pass {
+      color: #058468;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      align-items: start;
+      gap: 20px;
+    }
+    .pane {
+      overflow: hidden;
+    }
+    .bar {
+      padding: 16px 20px;
+      flex-wrap: wrap;
+    }
+    select {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+      padding: 6px;
+    }
+    .record,
+    .head {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.8fr;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      width: 100%;
+      text-align: left;
+    }
+    .head,
+    .label {
+      font-size: 11px;
+      letter-spacing: 1.25px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .head {
+      background: #f4f7f7;
+      border-top: 1px solid var(--line);
+    }
+    .record {
+      border: 0;
+      border-radius: 0;
+      border-top: 1px solid #e5eceb;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    .record[aria-pressed='true'] {
+      background: #ecf7f3;
+      box-shadow: inset 4px 0 var(--teal);
+    }
+    .record strong {
+      font-family: ui-monospace, monospace;
+      display: block;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+    }
+    .record small {
+      font-size: 12px;
+      display: block;
+    }
+    .tag {
+      font-size: 12px;
+      white-space: nowrap;
+      font-weight: 650;
+      padding: 4px 10px;
+      border-radius: 6px;
+      justify-self: start;
+      display: inline-flex;
+      align-items: center;
+    }
+    .tag.block {
+      background: #fff0e9;
+      color: var(--red);
+    }
+    .tag.review {
+      background: #fff4d7;
+      color: var(--gold);
+    }
+    .tag.pass {
+      background: #def4eb;
+      color: var(--teal);
+    }
+    aside {
+      padding: 23px;
+      position: sticky;
+      top: 10px;
+      overflow-wrap: anywhere;
+    }
+    aside > p {
+      font-size: 15px;
+      margin: 12px 0 17px;
+    }
+    .key {
+      font-family: ui-monospace, monospace;
+      font-size: 16px;
+      color: var(--teal);
+      margin: 22px 0 0;
+    }
+    dl,
+    ol {
+      margin: 0 0 18px;
+      border-radius: 9px;
+      background: #f3f7f7;
+      padding: 7px 15px;
+    }
+    dl div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    dl div + div {
+      border-top: 1px solid var(--line);
+    }
+    dd {
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      font-size: 17px;
+    }
+    dl div:last-child dd {
+      color: var(--teal);
+    }
+    ol {
+      padding: 12px 12px 12px 40px;
+      font-family: ui-monospace, monospace;
+      font-size: 14px;
+    }
+    li {
+      padding: 6px 0;
+    }
+    aside button {
+      width: 100%;
+      margin-top: 5px;
+    }
+    aside small {
+      display: block;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .empty {
+      padding: 27px;
+      color: var(--muted);
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 22px 0 30px;
+      font-size: 13px;
+    }
+    #notice:not(:empty) {
+      padding: 12px 15px;
+      border-left: 3px solid var(--teal);
+      margin-bottom: 16px;
+      background: #e3f2ee;
+    }
+    #notice.error {
+      color: var(--red);
+      border-color: var(--red);
+      background: #fff0e9;
+    }
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      aside {
+        position: static;
+      }
+      .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .stat {
+        padding: 9px 12px;
+      }
+      .stat b {
+        font-size: 23px;
+      }
+      .hero {
+        margin: 22px 0;
+      }
+      nav span {
+        font-size: 12px;
+      }
+      .bar {
+        padding: 14px;
+      }
+      .record,
+      .head {
+        padding: 10px 12px;
+        grid-template-columns: 1fr 1fr 85px;
+      }
+      .record,
+      .record strong {
+        font-size: 12px;
+      }
+      .tag {
+        padding: 4px 7px;
+        font-size: 11px;
+      }
+      .dot {
+        margin-right: 6px;
+        width: 7px;
+        height: 7px;
+      }
+      button {
+        padding: 10px;
+      }
+      .tools {
+        gap: 6px;
+      }
+      nav strong {
+        font-size: 15px;
+      }
+    }
+    @media (max-width: 420px) {
+      main,
+      nav {
+        width: 94%;
+      }
+      .stat {
+        font-size: 13px;
+      }
+      nav span {
+        max-width: 130px;
+        text-align: right;
+      }
+      .bar h2 {
+        font-size: 17px;
+      }
+      select {
+        font-size: 13px;
+      }
+      .head {
+        font-size: 10px;
+      }
+    }
+  </style>
+  <header>
+    <nav>
+      <div class="ident">
+        <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+          <rect x="1" y="2" width="29" height="28" rx="8" fill="#87ecce" />
+          <path
+            d="m8 16 5 5 10-11"
+            fill="none"
+            stroke="#102c3b"
+            stroke-width="3.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        ><strong>Storefront <mark>Preflight</mark></strong>
+      </div>
+      <span>Ryan Balchand &nbsp; / &nbsp; Engineering demo</span>
+    </nav>
+  </header>
+  <main>
+    <div class="hero row">
+      <div>
+        <h1>Launch readiness</h1>
+        <p>Check Shopify stock and WordPress redirects before you switch storefronts.</p>
+      </div>
+      <div class="tools">
+        <button id="reset">Reset demo</button><button id="load">Load JSON</button
+        ><button class="primary" id="export">Export report ↓</button>
+        <input hidden type="file" id="file" accept=".json,application/json" />
+      </div>
+    </div>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section class="stats" aria-label="Filter by result" id="stats"></section>
+    <div class="grid">
+      <section class="pane" aria-label="Audit findings">
+        <div class="bar">
+          <h2 id="heading">Findings</h2>
+          <select id="area" aria-label="Platform">
+            <option value="">All platforms</option>
+            <option>Shopify</option>
+            <option>WordPress</option>
+          </select>
+        </div>
+        <div class="head"><span>SKU or path</span><span>Finding</span><span>Result</span></div>
+        <div id="list"></div>
+      </section>
+      <aside id="detail" aria-label="Finding details" aria-live="polite" tabindex="-1"></aside>
+    </div>
+    <footer>
+      <span id="source"></span
+      ><span>Runs in this browser. No store credentials or external requests.</span>
+    </footer>
+  </main>
+  <script type="module">
+    /* INJECT */
+  </script>
+</html>
