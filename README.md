@@ -1,0 +1,37 @@
+# Ryan Balchand
+
+**Senior full-stack and AI engineer · Shopify Plus, WordPress, AWS and applied AI**
+
+I build storefronts and the software behind them. I connect supplier feeds to Shopify, build AI tools for catalog teams, and keep product links working through platform migrations.
+
+Based in New York. Open to remote engineering roles and contract work across the US.
+
+[View my portfolio](https://www.3anglecorp.com/work) · [Contact me](https://www.3anglecorp.com/contact)
+
+## Featured project · Storefront Preflight
+
+[Explore the code](https://github.com/RSKA2308/RSKA2308/tree/main/storefront-preflight) · [Download the offline demo](https://github.com/RSKA2308/RSKA2308/raw/refs/heads/main/storefront-preflight/demo.html) · [Read the tests](https://github.com/RSKA2308/RSKA2308/tree/main/storefront-preflight/tests)
+
+A store lists 12 units. The supplier has five and holds two in reserve. How many can the store safely offer?
+
+**Three**, provided the count is recent and the SKU matches exactly. If the feed is stale or two products share a SKU, the tool flags the problem for a person to investigate. It also traces old WordPress URLs to catch broken links and redirect loops before launch.
+
+The demo runs locally with fictional data. Try **Simulate correction** on the first SKU, then select **WordPress** to trace a redirect loop. The command line uses the same checks. An optional Amazon Bedrock step ranks follow-up tasks without deciding whether to block a release.
+
+## Selected work
+
+- **[Foundry Lighting](https://www.foundrylighting.com/)** — Built a Shopify Plus storefront, custom app and back-office integrations for a catalog of over 24,000 products. Added retry logic so interrupted imports could resume without duplicating records.
+- **[Nutrafol](https://nutrafol.com/)** — Developed WordPress and Magento sites and helped migrate the storefront to Shopify.
+- **[Frank & Eileen](https://www.frankandeileen.com/)** — Built the Magento storefront and led its migration to Shopify.
+- **[InventaCloud](https://inventacloud.ai/)** — Built an AWS application that maps supplier spreadsheets to catalog fields, matches images by SKU and lets teams review AI-generated product copy before publishing.
+
+## What I work with
+
+| Area | Tools |
+| --- | --- |
+| Storefronts | Shopify Plus, Liquid, Hydrogen, React, GraphQL, Shopify Functions, Checkout UI extensions |
+| Publishing and search | WordPress, WooCommerce, PHP, Gutenberg, ACF, Divi, Search Console, Screaming Frog |
+| Backend and automation | Python, JavaScript, Node.js, ColdFusion / Lucee, MySQL, AWS Lambda, S3 |
+| Applied AI | Amazon Bedrock, OpenAI API, Claude, FastAPI, MCP |
+
+The code here is an independent demonstration. Client source code and customer data stay private.
