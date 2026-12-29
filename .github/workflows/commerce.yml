@@ -1,0 +1,51 @@
+name: Shopify and WordPress
+on:
+  push:
+    paths:
+      - 'shopify-comparison/**'
+      - 'wordpress-faq/**'
+      - '.github/workflows/commerce.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  liquid:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Render sample products and verify the section schema
+        run: |
+          gem install --user-install liquid --version '~> 5.6' --no-document
+          ruby shopify-comparison/render.rb
+  wordpress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install a disposable local WordPress instance and run the plugin checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -l wordpress-faq/editor-faq.php
+          php -l wordpress-faq/check.php
+          sudo systemctl start mysql
+          dbpass=$(openssl rand -hex 20)
+          echo "::add-mask::$dbpass"
+          sudo mysql -uroot -proot -e "CREATE DATABASE faq_test; CREATE USER 'faq'@'localhost' IDENTIFIED BY '$dbpass'; GRANT ALL ON faq_test.* TO 'faq'@'localhost';"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o wp.phar
+          mkdir demo
+          cd demo
+          wp() { php "$RUNNER_TEMP/wp.phar" "$@"; }
+          wp core download
+          wp config create --dbname=faq_test --dbuser=faq --dbpass="$dbpass" --skip-salts
+          wp core install --url=http://faq.example.test --title=FAQ --admin_user=demo --admin_password="$(openssl rand -hex 20)" --admin_email=demo@example.test --skip-email
+          mkdir -p wp-content/plugins/editor-faq
+          cp "$GITHUB_WORKSPACE/wordpress-faq/editor-faq.php" wp-content/plugins/editor-faq/
+          wp plugin activate editor-faq
+          wp eval-file "$GITHUB_WORKSPACE/wordpress-faq/check.php"
