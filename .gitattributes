@@ -5,3 +5,5 @@ storefront-preflight/demo.html linguist-generated
 *.mjs linguist-language=JavaScript
 order-routing/*.cfm linguist-language=ColdFusion
 event-ledger/*.sql linguist-detectable
+shopify-comparison/sections/*.liquid linguist-language=Liquid linguist-detectable
+wordpress-faq/*.php linguist-language=PHP linguist-detectable
