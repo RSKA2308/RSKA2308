@@ -1,8 +1,13 @@
 <?php
 // Run only through WP-CLI against a disposable test site.
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI || 'http://faq.example.test' !== home_url() ) {
+if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
 	exit( 1 );
 }
+
+if ( 'faq_test' !== DB_NAME || 'faq.example.test' !== wp_parse_url( home_url(), PHP_URL_HOST ) ) {
+	WP_CLI::error( 'Expected the disposable faq_test database and faq.example.test host.' );
+}
+WP_CLI::log( 'Disposable site confirmed.' );
 
 function efc_check( bool $ok, string $reason ): void {
 	if ( ! $ok ) {
