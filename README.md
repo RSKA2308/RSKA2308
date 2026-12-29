@@ -12,11 +12,13 @@ Based in New York. Open to remote engineering roles and contract work across the
 
 | Project | Stack | What to look for |
 | --- | --- | --- |
+| [Product comparison](https://github.com/RSKA2308/RSKA2308/tree/main/shopify-comparison) | Shopify Liquid, Online Store 2.0 | Compare up to four products with live pricing, sold-out states and notes that merchants can edit. |
+| [Editor FAQ Cards](https://github.com/RSKA2308/RSKA2308/tree/main/wordpress-faq) | WordPress, PHP, WP-CLI | Reuse answers by topic in Gutenberg or Divi while keeping drafts and password-protected posts off the page. |
 | [Order routing](https://github.com/RSKA2308/RSKA2308/tree/main/order-routing) | ColdFusion / CFML, Lucee | Combine duplicate lines, account for reserved stock and select one warehouse for the whole order. |
 | [Search evaluation](https://github.com/RSKA2308/RSKA2308/tree/main/retrieval-eval) | Python, RAG evaluation | Compare recall, ranking and false matches as a support assistant’s retrieval threshold changes. |
 | [Payment event ledger](https://github.com/RSKA2308/RSKA2308/tree/main/event-ledger) | TypeScript, JavaScript, SQLite | Handle duplicate events and out-of-order refunds with atomic transactions and SQL views. |
 
-Each project uses fictional data and includes runnable checks. [View the automated runs](https://github.com/RSKA2308/RSKA2308/actions/workflows/samples.yml).
+Each project uses fictional data and includes runnable checks. [View the automated runs](https://github.com/RSKA2308/RSKA2308/actions).
 
 ## Featured project · Storefront Preflight
 
