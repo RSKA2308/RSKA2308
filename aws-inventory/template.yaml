@@ -1,0 +1,87 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Fictional inventory events and a signed stock lookup API
+
+Resources:
+  Stock:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: sku
+          AttributeType: S
+      KeySchema:
+        - AttributeName: sku
+          KeyType: HASH
+
+  Quarantine:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+      SqsManagedSseEnabled: true
+
+  Updates:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 90
+      SqsManagedSseEnabled: true
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt Quarantine.Arn
+        maxReceiveCount: 4
+
+  Ingest:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: worker/
+      Runtime: python3.13
+      Handler: app.handler
+      Timeout: 12
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Stock
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt Stock.Arn
+        - SQSPollerPolicy:
+            QueueName: !GetAtt Updates.QueueName
+      Events:
+        Batch:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt Updates.Arn
+            BatchSize: 10
+            FunctionResponseTypes:
+              - ReportBatchItemFailures
+
+  StockApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Auth:
+        EnableIamAuthorizer: true
+        DefaultAuthorizer: AWS_IAM
+
+  Lookup:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: api/
+      Runtime: nodejs24.x
+      Handler: index.handler
+      Timeout: 5
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Stock
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt Stock.Arn
+      Events:
+        ReadStock:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref StockApi
+            Path: /inventory/{sku}
+            Method: GET
+            PayloadFormatVersion: '2.0'
