@@ -23,7 +23,7 @@ The demo runs locally with fictional data. Try **Simulate correction** on the fi
 - **[Foundry Lighting](https://www.foundrylighting.com/)** — Built a Shopify Plus storefront, custom app and back-office integrations for a catalog of over 24,000 products. Added retry logic so interrupted imports could resume without duplicating records.
 - **[Nutrafol](https://nutrafol.com/)** — Developed WordPress and Magento sites and helped migrate the storefront to Shopify.
 - **[Frank & Eileen](https://www.frankandeileen.com/)** — Built the Magento storefront and led its migration to Shopify.
-- **[InventaCloud](https://inventacloud.ai/)** — Built an AWS application that maps supplier spreadsheets to catalog fields, matches images by SKU and lets teams review AI-generated product copy before publishing.
+- **[InventaCloud.ai](https://inventacloud.ai/)** — Built an AWS application that maps supplier spreadsheets to catalog fields, matches images by SKU and lets teams review AI-generated product copy before publishing.
 
 ## What I work with
 
