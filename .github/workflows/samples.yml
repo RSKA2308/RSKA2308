@@ -1,0 +1,32 @@
+name: Portfolio samples
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  routing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exercise CFML assertions on Lucee
+        run: |
+          docker run -d --name routing -p 127.0.0.1:8888:8888 -v "$PWD/order-routing/index.cfm:/var/www/index.cfm:ro" lucee/lucee:latest
+          trap 'docker rm -f routing' EXIT
+          curl --retry 12 --retry-delay 3 --retry-connrefused --max-time 30 -fsS http://127.0.0.1:8888/index.cfm | jq -e '(.location // .LOCATION) == "lake"'
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: node --test event-ledger/ledger.test.mjs
+      - run: python -m unittest discover -s retrieval-eval -p evaluate.py
+      - run: python retrieval-eval/evaluate.py
