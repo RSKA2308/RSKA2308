@@ -1,11 +1,7 @@
 # The offline demo bundles the HTML template and JavaScript source.
-storefront-preflight/demo.html linguist-generated=true
+storefront-preflight/demo.html linguist-generated
 
-# Count the original application and test files in repository statistics.
-*.mjs linguist-language=JavaScript linguist-detectable=true
-*.js linguist-detectable=true
-*.py linguist-detectable=true
-storefront-preflight/src/interface.html linguist-detectable=true
-order-routing/*.cfm linguist-language=ColdFusion linguist-detectable=true
-event-ledger/*.ts linguist-detectable=true
-event-ledger/*.sql linguist-detectable=true
+# Use native detection for standard source files, including .js, .py, .ts and .html.
+*.mjs linguist-language=JavaScript
+order-routing/*.cfm linguist-language=ColdFusion
+event-ledger/*.sql linguist-detectable
