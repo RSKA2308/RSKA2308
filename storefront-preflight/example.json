@@ -1,0 +1,29 @@
+{
+  "asOf": "2026-12-28T15:00:00Z",
+  "maxAgeHours": 12,
+  "reserve": 2,
+  "shopify": [
+    {"sku":"ARC-04","available":12},
+    {"sku":"LOFT-11","available":6},
+    {"sku":"REED-02","available":4},
+    {"sku":"COVE-09","available":7},
+    {"sku":"DUNE-06","available":10}
+  ],
+  "supplier": [
+    {"sku":"ARC-04","stock":5,"observed":"2026-12-28T14:55:00Z"},
+    {"sku":"LOFT-11","stock":8,"observed":"2026-12-27T09:00:00Z"},
+    {"sku":"REED-02","stock":2,"observed":"2026-12-28T14:40:00Z"},
+    {"sku":"COVE-09","stock":9,"observed":"2026-12-28T14:49:00Z"},
+    {"sku":"DUNE-06","stock":12,"observed":"2026-12-28T14:50:00Z"}
+  ],
+  "wordpress": ["/shop/pendants/", "/shop/brass/", "/guides/height/", "/contact/", "/about/"],
+  "redirects": {
+    "/shop/pendants/":"/lighting/pendants",
+    "/lighting/pendants":"/shop/pendants/",
+    "/shop/brass/":"/brass-lighting",
+    "/brass-lighting":"/collections/brass",
+    "/guides/height/":"/pages/hanging-height",
+    "/contact/":"/pages/contact"
+  },
+  "published": ["/collections/pendants", "/collections/brass", "/blogs/guides/height", "/pages/contact", "/about/"]
+}
