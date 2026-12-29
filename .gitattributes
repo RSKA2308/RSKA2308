@@ -6,3 +6,6 @@ storefront-preflight/demo.html linguist-generated=true
 *.js linguist-detectable=true
 *.py linguist-detectable=true
 storefront-preflight/src/interface.html linguist-detectable=true
+order-routing/*.cfm linguist-language=ColdFusion linguist-detectable=true
+event-ledger/*.ts linguist-detectable=true
+event-ledger/*.sql linguist-detectable=true
